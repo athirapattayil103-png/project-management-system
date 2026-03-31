@@ -1,0 +1,119 @@
+{
+  "roles": [
+    {
+      "id": "admin-role",
+      "name": "Admin",
+      "permissions": {
+        "projects": true,
+        "employees": true,
+        "tasks": true,
+        "notifications": true
+      }
+    },
+    {
+      "id": "sales-role",
+      "name": "Sales",
+      "permissions": {
+        "projects": false,
+        "employees": false,
+        "tasks": true,
+        "notifications": true
+      }
+    },
+    {
+      "name": "teaster",
+      "permissions": {
+        "projects": true,
+        "employees": true,
+        "tasks": true,
+        "notifications": true
+      },
+      "id": "O50vfiki6UE"
+    }
+  ],
+  "employees": [
+    {
+      "id": "1",
+      "name": "Admin",
+      "email": "admin@gmail.com",
+      "password": "123",
+      "roleId": "admin-role"
+    },
+    {
+      "id": "2",
+      "name": "Hari",
+      "email": "hari@gmail.com",
+      "password": "1234",
+      "roleId": "sales-role"
+    },
+    {
+      "name": "athira",
+      "email": "athira@gmail.com",
+      "password": "1234",
+      "roleId": "admin-role",
+      "id": "8HjopPu6lSw"
+    },
+    {
+      "name": "",
+      "email": "",
+      "roleId": "",
+      "id": "OW6erL7OgV0"
+    },
+    {
+      "name": "",
+      "email": "",
+      "roleId": "",
+      "id": "3ZC_sU2oBzU"
+    }
+  ],
+  "projects": [
+    {
+      "name": "coffyshop",
+      "description": "website",
+      "team": [
+        "8HjopPu6lSw",
+        "2"
+      ],
+      "id": "eXZ3tH3JqHw"
+    }
+  ],
+  "tasks": [
+    {
+      "title": "",
+      "projectId": "eXZ3tH3JqHw",
+      "assignedTo": "2",
+      "status": "Done",
+      "id": "iuQNI5q2JKU"
+    },
+    {
+      "title": "",
+      "projectId": "",
+      "assignedTo": "",
+      "status": "To Do",
+      "id": "XxRh3u8lx5Q"
+    }
+  ],
+  "notifications": [
+    {
+      "message": "You are assigned to a project",
+      "userId": "8HjopPu6lSw",
+      "id": "9S3v3LXR6WI"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "2",
+      "id": "QpytuU6L-eU"
+    },
+    {
+      "message": "New Task Assigned",
+      "userId": "2",
+      "id": "CS-cB0oRhlc"
+    },
+    {
+      "message": "New Task Assigned",
+      "userId": "",
+      "id": "2KRM9-5lUKE"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
