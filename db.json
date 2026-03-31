@@ -1,69 +1,182 @@
 {
   "roles": [
     {
-      "id": "admin-role",
-      "name": "Admin",
+      "name": "HR",
       "permissions": {
-        "projects": true,
-        "employees": true,
-        "tasks": true,
-        "notifications": true
-      }
-    },
-    {
-      "id": "sales-role",
-      "name": "Sales",
-      "permissions": {
-        "projects": false,
-        "employees": false,
-        "tasks": true,
-        "notifications": true
-      }
-    },
-    {
-      "name": "teaster",
-      "permissions": {
-        "projects": true,
-        "employees": true,
-        "tasks": true,
-        "notifications": true
+        "roles": {
+          "view": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "employees": {
+          "view": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "projects": {
+          "view": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "tasks": {
+          "view": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "notifications": {
+          "view": false,
+          "create": false,
+          "edit": false,
+          "delete": false
+        }
       },
-      "id": "O50vfiki6UE"
+      "id": "AUGBe6dQyaE"
+    },
+    {
+      "name": "teamlead",
+      "permissions": {
+        "roles": {
+          "view": false,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "employees": {
+          "view": false,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "projects": {
+          "view": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "tasks": {
+          "view": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "notifications": {
+          "view": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        }
+      },
+      "id": "3-C70EpQOC0"
+    },
+    {
+      "name": "designer",
+      "permissions": {
+        "roles": {
+          "view": false,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "employees": {
+          "view": false,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "projects": {
+          "view": true,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "tasks": {
+          "view": true,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "notifications": {
+          "view": true,
+          "create": false,
+          "edit": false,
+          "delete": false
+        }
+      },
+      "id": "btRw8InSFY8"
+    },
+    {
+      "name": "admin",
+      "permissions": {
+        "roles": {
+          "view": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "employees": {
+          "view": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "projects": {
+          "view": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "tasks": {
+          "view": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "notifications": {
+          "view": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        }
+      },
+      "id": "xmgFEvRvcos"
     }
   ],
   "employees": [
-    {
-      "id": "1",
-      "name": "Admin",
-      "email": "admin@gmail.com",
-      "password": "123",
-      "roleId": "admin-role"
-    },
     {
       "id": "2",
       "name": "Hari",
       "email": "hari@gmail.com",
       "password": "1234",
-      "roleId": "sales-role"
+      "roleId": null
     },
     {
       "name": "athira",
       "email": "athira@gmail.com",
       "password": "1234",
-      "roleId": "admin-role",
+      "roleId": null,
       "id": "8HjopPu6lSw"
     },
     {
-      "name": "",
-      "email": "",
-      "roleId": "",
-      "id": "OW6erL7OgV0"
+      "name": "anu",
+      "email": "anu@gmail.com",
+      "roleId": "3-C70EpQOC0",
+      "id": "F4xN5CHZykE"
     },
     {
-      "name": "",
-      "email": "",
-      "roleId": "",
-      "id": "3ZC_sU2oBzU"
+      "name": "Ram",
+      "email": "ram@gmail.com",
+      "roleId": "AUGBe6dQyaE",
+      "id": "E5Gw8P_9aF8"
+    },
+    {
+      "name": "jiya",
+      "email": "jiya@gmail.com",
+      "roleId": "xmgFEvRvcos",
+      "id": "Bnd_dhx5YmA"
     }
   ],
   "projects": [
@@ -75,22 +188,41 @@
         "2"
       ],
       "id": "eXZ3tH3JqHw"
+    },
+    {
+      "name": "school",
+      "description": "managment",
+      "team": [
+        "2",
+        "8HjopPu6lSw"
+      ],
+      "id": "hQ45V_X9nZk"
     }
   ],
   "tasks": [
     {
-      "title": "",
+      "title": "proj",
       "projectId": "eXZ3tH3JqHw",
       "assignedTo": "2",
-      "status": "Done",
-      "id": "iuQNI5q2JKU"
+      "status": "In Progress",
+      "id": "iuQNI5q2JKU",
+      "dueDate": "2026-03-31"
     },
     {
-      "title": "",
-      "projectId": "",
-      "assignedTo": "",
+      "title": "abc",
+      "projectId": "hQ45V_X9nZk",
+      "assignedTo": "8HjopPu6lSw",
+      "status": "Done",
+      "id": "XxRh3u8lx5Q",
+      "dueDate": "2026-03-01"
+    },
+    {
+      "title": "abcd",
+      "projectId": "eXZ3tH3JqHw",
+      "assignedTo": "8HjopPu6lSw",
       "status": "To Do",
-      "id": "XxRh3u8lx5Q"
+      "dueDate": "0123-03-12",
+      "id": "li5AqG8mi9k"
     }
   ],
   "notifications": [
@@ -100,19 +232,35 @@
       "id": "9S3v3LXR6WI"
     },
     {
-      "message": "You are assigned to a project",
-      "userId": "2",
-      "id": "QpytuU6L-eU"
-    },
-    {
       "message": "New Task Assigned",
       "userId": "2",
-      "id": "CS-cB0oRhlc"
+      "id": "CS-cB0oRhlc",
+      "read": true
     },
     {
       "message": "New Task Assigned",
       "userId": "",
       "id": "2KRM9-5lUKE"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "F4xN5CHZykE",
+      "id": "EmprDBhCPWk"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "2",
+      "id": "zQmIKERc6WA"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "8HjopPu6lSw",
+      "id": "qDLJm3-ksgc"
+    },
+    {
+      "message": "New Task Assigned",
+      "userId": "8HjopPu6lSw",
+      "id": "ohimD00x1Zg"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

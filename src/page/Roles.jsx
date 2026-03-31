@@ -7,10 +7,11 @@ const actions = ["view", "create", "edit", "delete"];
 const Roles = () => {
   const [roles, setRoles] = useState([]);
   const [name, setName] = useState("");
+  const [showForm, setShowForm] = useState(false);
 
   const [permissions, setPermissions] = useState({});
 
-  // initialize permissions
+  // init permissions
   useEffect(() => {
     const initial = {};
     modules.forEach((mod) => {
@@ -24,7 +25,7 @@ const Roles = () => {
     setPermissions(initial);
   }, []);
 
-  // Fetch roles
+  // fetch roles
   const fetchRoles = async () => {
     const res = await axios.get("http://localhost:3000/roles");
     setRoles(res.data);
@@ -34,7 +35,7 @@ const Roles = () => {
     fetchRoles();
   }, []);
 
-  // Handle checkbox
+  // checkbox
   const handleCheckbox = (module, action) => {
     setPermissions((prev) => ({
       ...prev,
@@ -45,7 +46,7 @@ const Roles = () => {
     }));
   };
 
-  // Add Role
+  // submit
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -55,10 +56,11 @@ const Roles = () => {
     });
 
     setName("");
+    setShowForm(false);
     fetchRoles();
   };
 
-  // Delete
+  // delete
   const deleteRole = async (id) => {
     await axios.delete(`http://localhost:3000/roles/${id}`);
     fetchRoles();
@@ -66,53 +68,83 @@ const Roles = () => {
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-6">Roles</h1>
 
-      {/* Form */}
-      <form onSubmit={handleSubmit} className="bg-white p-4 rounded shadow mb-6">
-        <input
-          type="text"
-          placeholder="Role Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          className="border p-2 mb-4 w-full"
-        />
+      {/* Header */}
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="text-2xl font-bold">Roles</h1>
 
-        {/* Permissions */}
-        {modules.map((mod) => (
-          <div key={mod} className="mb-4">
-            <h3 className="font-semibold capitalize">{mod}</h3>
-
-            <div className="flex gap-4 mt-1">
-              {actions.map((act) => (
-                <label key={act} className="flex items-center gap-1">
-                  <input
-                    type="checkbox"
-                    checked={permissions[mod]?.[act] || false}
-                    onChange={() => handleCheckbox(mod, act)}
-                  />
-                  {act}
-                </label>
-              ))}
-            </div>
-          </div>
-        ))}
-
-        <button className="bg-blue-500 text-white px-4 py-2 rounded">
-          Add Role
+        <button
+          onClick={() => setShowForm(true)}
+          className="bg-blue-600 text-white px-4 py-2 rounded"
+        >
+          + Add Role
         </button>
-      </form>
+      </div>
 
-      {/* List */}
+      {/* 🔥 Modal Form */}
+      {showForm && (
+        <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+          
+          <div className="bg-white p-6 rounded shadow-lg w-[500px] max-h-[80vh] overflow-y-auto">
+            
+            <h2 className="text-lg font-semibold mb-4">Add Role</h2>
+
+            <form onSubmit={handleSubmit}>
+              <input
+                type="text"
+                placeholder="Role Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="border p-2 mb-4 w-full rounded"
+              />
+
+              {modules.map((mod) => (
+                <div key={mod} className="mb-3">
+                  <h3 className="font-semibold capitalize">{mod}</h3>
+
+                  <div className="flex gap-3 mt-1">
+                    {actions.map((act) => (
+                      <label key={act} className="flex items-center gap-1 text-sm">
+                        <input
+                          type="checkbox"
+                          checked={permissions[mod]?.[act] || false}
+                          onChange={() => handleCheckbox(mod, act)}
+                        />
+                        {act}
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              ))}
+
+              <div className="flex justify-end gap-3 mt-4">
+                <button
+                  type="button"
+                  onClick={() => setShowForm(false)}
+                  className="bg-gray-400 text-white px-4 py-1 rounded"
+                >
+                  Cancel
+                </button>
+
+                <button className="bg-blue-600 text-white px-4 py-1 rounded">
+                  Save
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* 🔥 Roles List */}
       {roles.map((role) => (
         <div
           key={role.id}
-          className="bg-white p-4 rounded shadow mb-3 flex justify-between"
+          className="bg-white p-4 rounded shadow mb-3 flex justify-between items-start"
         >
           <div>
-            <h2 className="font-semibold">{role.name}</h2>
+            <h2 className="font-semibold text-lg">{role.name}</h2>
 
-            <div className="text-sm text-gray-600">
+            <div className="text-sm text-gray-600 mt-1">
               {Object.entries(role.permissions || {}).map(([mod, acts]) => {
                 const enabled = Object.entries(acts)
                   .filter(([_, v]) => v)
@@ -121,21 +153,23 @@ const Roles = () => {
 
                 return enabled ? (
                   <p key={mod}>
-                    <b>{mod}:</b> {enabled}
+                    <span className="font-medium capitalize">{mod}:</span> {enabled}
                   </p>
                 ) : null;
               })}
             </div>
           </div>
 
+          {/* 🔥 Better Delete Button */}
           <button
             onClick={() => deleteRole(role.id)}
-            className="bg-red-500 text-white px-3 py-1 rounded"
+            className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm"
           >
             Delete
           </button>
         </div>
       ))}
+
     </div>
   );
 };

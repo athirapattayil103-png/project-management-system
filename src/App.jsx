@@ -67,6 +67,7 @@ import Employees from "./page/Employees";
 import Projects from "./page/Projects";
 import Tasks from "./page/Tasks";
 import Notifications from "./page/Notifications";
+import UserPage from "./page/UserPage";
 
 import { useState } from "react";
 
@@ -89,9 +90,9 @@ const App = () => {
 
       {/* User Dashboard */}
       <Route path="/user" element={<UserLayout />}>
-        <Route path="tasks" element={<Tasks />} />
-        <Route path="notifications" element={<Notifications />} />
-      </Route>
+  <Route path="tasks" element={<UserPage />} />
+  <Route path="notifications" element={<Notifications />} />
+</Route>
 
     </Routes>
   );

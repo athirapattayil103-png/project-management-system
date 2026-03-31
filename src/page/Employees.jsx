@@ -5,19 +5,22 @@ const Employees = () => {
   const [employees, setEmployees] = useState([]);
   const [roles, setRoles] = useState([]);
 
+  const [showModal, setShowModal] = useState(false);
+  const [viewEmp, setViewEmp] = useState(null);
+  const [editEmp, setEditEmp] = useState(null);
+
   const [form, setForm] = useState({
     name: "",
     email: "",
     roleId: "",
   });
 
-  // Fetch roles
+  // Fetch data
   const fetchRoles = async () => {
     const res = await axios.get("http://localhost:3000/roles");
     setRoles(res.data);
   };
 
-  // Fetch employees
   const fetchEmployees = async () => {
     const res = await axios.get("http://localhost:3000/employees");
     setEmployees(res.data);
@@ -28,7 +31,7 @@ const Employees = () => {
     fetchEmployees();
   }, []);
 
-  // Handle input
+  // Input change
   const handleChange = (e) => {
     setForm({
       ...form,
@@ -36,75 +39,195 @@ const Employees = () => {
     });
   };
 
-  // Add employee
+  // Add Employee
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     await axios.post("http://localhost:3000/employees", form);
 
-    setForm({
-      name: "",
-      email: "",
-      roleId: "",
-    });
+    setForm({ name: "", email: "", roleId: "" });
+    setShowModal(false);
+    fetchEmployees();
+  };
 
+  // Update Employee
+  const handleUpdate = async (e) => {
+    e.preventDefault();
+
+    await axios.put(
+      `http://localhost:3000/employees/${editEmp.id}`,
+      form
+    );
+
+    setEditEmp(null);
+    setShowModal(false);
+    fetchEmployees();
+  };
+
+  // Delete
+  const handleDelete = async (id) => {
+    await axios.delete(`http://localhost:3000/employees/${id}`);
     fetchEmployees();
   };
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">Employees</h1>
 
-      {/* Form */}
-      <form onSubmit={handleSubmit} className="mb-6">
-        <input
-          type="text"
-          name="name"
-          placeholder="Name"
-          value={form.name}
-          onChange={handleChange}
-          className="border p-2 mr-2"
-        />
+      {/* Header */}
+      <div className="flex justify-between items-center mb-4">
+        <h1 className="text-2xl font-bold">Employees</h1>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={form.email}
-          onChange={handleChange}
-          className="border p-2 mr-2"
-        />
-
-        <select
-          name="roleId"
-          value={form.roleId}
-          onChange={handleChange}
-          className="border p-2 mr-2"
+        <button
+          onClick={() => {
+            setForm({ name: "", email: "", roleId: "" });
+            setEditEmp(null);
+            setShowModal(true);
+          }}
+          className="bg-green-500 text-white px-4 py-2 rounded"
         >
-          <option value="">Select Role</option>
-          {roles.map((role) => (
-            <option key={role.id} value={role.id}>
-              {role.name}
-            </option>
-          ))}
-        </select>
-
-        <button className="bg-green-500 text-white px-4 py-2 rounded">
-          Add Employee
+          + Add Employee
         </button>
-      </form>
+      </div>
 
-      {/* List */}
+      {/* Employee List */}
       {employees.map((emp) => (
-        <div key={emp.id} className="border p-3 mb-2">
-          <h2>{emp.name}</h2>
-          <p>{emp.email}</p>
-<p>
-  Role:{" "}
-  {roles.find((r) => r.id == emp.roleId)?.name || "No Role"}
-</p>
+        <div
+          key={emp.id}
+          className="bg-white shadow p-4 mb-3 rounded flex justify-between items-center"
+        >
+          <div>
+            <h2 className="font-semibold">{emp.name}</h2>
+            <p className="text-sm text-gray-500">
+              Role:{" "}
+              {roles.find((r) => r.id == emp.roleId)?.name || "No Role"}
+            </p>
+          </div>
+
+          <div className="flex gap-2">
+            {/* VIEW */}
+            <button
+              onClick={() => setViewEmp(emp)}
+              className="bg-blue-500 text-white px-3 py-1 rounded"
+            >
+              View
+            </button>
+
+            {/* EDIT */}
+            <button
+              onClick={() => {
+                setEditEmp(emp);
+                setForm(emp);
+                setShowModal(true);
+              }}
+              className="bg-yellow-400 text-white px-3 py-1 rounded"
+            >
+              Edit
+            </button>
+
+            {/* DELETE */}
+            <button
+              onClick={() => handleDelete(emp.id)}
+              className="bg-red-500 text-white px-3 py-1 rounded"
+            >
+              Delete
+            </button>
+          </div>
         </div>
       ))}
+
+      {/* ADD / EDIT MODAL */}
+      {showModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-40 flex justify-center items-center">
+          <div className="bg-white p-6 rounded w-80 shadow-lg">
+
+            <h2 className="text-xl font-bold mb-4">
+              {editEmp ? "Edit Employee" : "Add Employee"}
+            </h2>
+
+            <form
+              onSubmit={editEmp ? handleUpdate : handleSubmit}
+              className="flex flex-col gap-3"
+            >
+              <input
+                type="text"
+                name="name"
+                placeholder="Name"
+                value={form.name}
+                onChange={handleChange}
+                className="border p-2 rounded"
+              />
+
+              <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                value={form.email}
+                onChange={handleChange}
+                className="border p-2 rounded"
+              />
+
+              <select
+                name="roleId"
+                value={form.roleId}
+                onChange={handleChange}
+                className="border p-2 rounded"
+              >
+                <option value="">Select Role</option>
+                {roles.map((role) => (
+                  <option key={role.id} value={role.id}>
+                    {role.name}
+                  </option>
+                ))}
+              </select>
+
+              <div className="flex justify-between mt-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowModal(false);
+                    setEditEmp(null);
+                  }}
+                  className="bg-gray-400 text-white px-3 py-1 rounded"
+                >
+                  Cancel
+                </button>
+
+                <button className="bg-green-500 text-white px-3 py-1 rounded">
+                  {editEmp ? "Update" : "Save"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* VIEW MODAL */}
+      {viewEmp && (
+        <div className="fixed inset-0 bg-black bg-opacity-40 flex justify-center items-center">
+          <div className="bg-white p-6 rounded w-80 shadow-lg">
+
+            <h2 className="text-xl font-bold mb-4">
+              Employee Details
+            </h2>
+
+            <p><strong>Name:</strong> {viewEmp.name}</p>
+            <p><strong>Email:</strong> {viewEmp.email}</p>
+            <p>
+              <strong>Role:</strong>{" "}
+              {roles.find((r) => r.id == viewEmp.roleId)?.name || "No Role"}
+            </p>
+
+            <button
+              onClick={() => setViewEmp(null)}
+              className="mt-4 bg-blue-500 text-white px-4 py-2 rounded"
+            >
+              Close
+            </button>
+
+          </div>
+        </div>
+      )}
+
     </div>
   );
 };
