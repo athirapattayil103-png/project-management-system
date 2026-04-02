@@ -1,75 +1,191 @@
+// import React, { useState } from "react";
+// import axios from "axios";
+// import { useNavigate } from "react-router-dom";
+
+// const Login = ({ setUser }) => {
+//   const navigate = useNavigate();
+
+//   const [email, setEmail] = useState("");
+//   const [password, setPassword] = useState("");
+
+//   const handleLogin = async (e) => {
+//     e.preventDefault();
+
+//     if (!email || !password) {
+//       alert("Enter all fields");
+//       return;
+//     }
+
+//     try {
+//       // 🔥 CHECK ADMIN FIRST
+//       const adminRes = await axios.get("http://localhost:3000/admins");
+
+//       const admin = adminRes.data.find(
+//         (a) => a.email === email && a.password === password
+//       );
+
+//       if (admin) {
+//         localStorage.setItem("user", JSON.stringify(admin));
+//         setUser(admin);
+
+//         navigate("/admin/roles");
+//         return;
+//       }
+
+//       // 🔥 CHECK EMPLOYEE
+//       const empRes = await axios.get("http://localhost:3000/employees");
+
+//       const user = empRes.data.find(
+//         (u) => u.email === email && u.password === password
+//       );
+
+//       if (!user) {
+//         alert("Invalid credentials");
+//         return;
+//       }
+
+//       localStorage.setItem("user", JSON.stringify(user));
+//       setUser(user);
+
+//       navigate("/user/tasks");
+
+//     } catch (err) {
+//       console.log(err);
+//       alert("Server error");
+//     }
+//   };
+
+//   return (
+//     <div className="flex items-center justify-center h-screen bg-gray-100">
+      
+//       <div className="bg-white p-8 rounded-xl shadow w-80">
+
+//         <h2 className="text-xl font-bold mb-4 text-center">
+//           Login
+//         </h2>
+
+//         <form onSubmit={handleLogin} className="flex flex-col gap-3">
+
+//           <input
+//             type="email"
+//             placeholder="Email"
+//             value={email}
+//             onChange={(e) => setEmail(e.target.value)}
+//             className="border p-2 rounded"
+//           />
+
+//           <input
+//             type="password"
+//             placeholder="Password"
+//             value={password}
+//             onChange={(e) => setPassword(e.target.value)}
+//             className="border p-2 rounded"
+//           />
+
+//           <button className="bg-blue-500 text-white py-2 rounded">
+//             Login
+//           </button>
+
+//         </form>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default Login;
+
+
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 const Login = ({ setUser }) => {
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState("admin@gmail.com");
-  const [password, setPassword] = useState("123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-const handleLogin = async (e) => {
-  e.preventDefault();
+  const handleLogin = async (e) => {
+    e.preventDefault();
 
-  const res = await axios.get("http://localhost:3000/employees");
-  const rolesRes = await axios.get("http://localhost:3000/roles");
+    if (!email || !password) {
+      toast.error("Enter all fields");
+      return;
+    }
 
-  const user = res.data.find(
-    (u) => u.email === email && u.password === password
-  );
+    try {
+      // 🔥 CHECK ADMIN FIRST
+      const adminRes = await axios.get("http://localhost:3000/admins");
 
-  if (!user) {
-    alert("Invalid credentials");
-    return;
-  }
+      const admin = adminRes.data.find(
+        (a) => a.email === email && a.password === password
+      );
 
-  const role = rolesRes.data.find(r => r.id == user.roleId);
+      if (admin) {
+        localStorage.setItem("user", JSON.stringify(admin));
+        setUser(admin);
+        toast.success("Welcome Admin!");
+        navigate("/admin/roles");
+        return;
+      }
 
-  localStorage.setItem("user", JSON.stringify(user));
-  setUser(user);
+      // 🔥 CHECK EMPLOYEE
+      const empRes = await axios.get("http://localhost:3000/employees");
 
-  // ✅ UPDATED REDIRECT
-  if (role?.name === "Admin") {
-    navigate("/admin/roles");
-  } else {
-    navigate("/user/tasks");
-  }
-};
+      const user = empRes.data.find(
+        (u) => u.email === email && u.password === password
+      );
+
+      if (!user) {
+        toast.error("Invalid credentials");
+        return;
+      }
+
+      localStorage.setItem("user", JSON.stringify(user));
+      setUser(user);
+      toast.success("Login Successful!");
+      navigate("/user/tasks");
+
+    } catch (err) {
+      console.log(err);
+      toast.error("Server error");
+    }
+  };
 
   return (
-    <div className="flex items-center justify-center h-screen ">
+    <div className="flex items-center justify-center h-screen bg-gray-100">
       
-      <div className="bg-white p-8 rounded-2xl shadow-lg w-80">
-        
-        <h2 className="text-2xl font-bold text-center mb-6">
+      <div className="bg-white p-8 rounded-xl shadow w-80">
+
+        <h2 className="text-xl font-bold mb-4 text-center">
           Login
         </h2>
 
-        <form onSubmit={handleLogin} className="flex flex-col gap-4">
-          
+        <form onSubmit={handleLogin} className="flex flex-col gap-3">
+
           <input
             type="email"
             placeholder="Email"
             value={email}
-            className="border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
             onChange={(e) => setEmail(e.target.value)}
+            className="border p-2 rounded"
           />
 
           <input
             type="password"
             placeholder="Password"
             value={password}
-            className="border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
             onChange={(e) => setPassword(e.target.value)}
+            className="border p-2 rounded"
           />
 
-          <button className="bg-blue-500 hover:bg-blue-600 text-white py-2 rounded transition">
+          <button className="bg-blue-500 text-white py-2 rounded">
             Login
           </button>
+
         </form>
-
       </div>
-
     </div>
   );
 };

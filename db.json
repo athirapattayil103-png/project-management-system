@@ -1,4 +1,71 @@
 {
+  "admins": [
+    {
+      "id": "1",
+      "name": "Admin",
+      "email": "admin@gmail.com",
+      "password": "1234",
+      "role": "Admin"
+    }
+  ],
+  "employees": [
+    {
+      "name": "Ram",
+      "email": "ram@gmail.com",
+      "password": "12345",
+      "roleId": "Ma5bnNNr7Lo",
+      "id": "LHRDGxVxDLA"
+    },
+    {
+      "name": "Hari",
+      "email": "hari@gmail.com",
+      "password": "12345",
+      "roleId": "CdXWHiqmzQU",
+      "id": "c1UrzWR0jfQ"
+    },
+    {
+      "name": "Niya",
+      "email": "niya@gmail.com",
+      "password": "12345",
+      "roleId": "stVss4HmQRE",
+      "id": "jqgz47PkXBI"
+    },
+    {
+      "name": "Jiya",
+      "email": "jiya@gmail.com",
+      "password": "12345",
+      "roleId": "I8E2tiI6tuk",
+      "id": "FpdIjaJg4BA"
+    },
+    {
+      "name": "Anu",
+      "email": "anu@gmail.com",
+      "password": "2345",
+      "roleId": "OUidmsea5I0",
+      "id": "kah2MOSzDwQ"
+    },
+    {
+      "name": "Fiza",
+      "email": "fiza@gmail.com",
+      "password": "12345",
+      "roleId": "foUQrMnrdWI",
+      "id": "AqXyh-DbtlI"
+    },
+    {
+      "name": "Abhi",
+      "email": "abhi@gmail.com",
+      "password": "12345",
+      "roleId": "KyWxlOK9nPc",
+      "id": "mQF21QH8wus"
+    },
+    {
+      "name": "Riya",
+      "email": "riya@gmail.com",
+      "password": "12345",
+      "roleId": "CdXWHiqmzQU",
+      "id": "YUu2tH0eAa8"
+    }
+  ],
   "roles": [
     {
       "name": "HR",
@@ -31,49 +98,13 @@
           "view": false,
           "create": false,
           "edit": false,
-          "delete": false
-        }
-      },
-      "id": "AUGBe6dQyaE"
-    },
-    {
-      "name": "teamlead",
-      "permissions": {
-        "roles": {
-          "view": false,
-          "create": false,
-          "edit": false,
-          "delete": false
-        },
-        "employees": {
-          "view": false,
-          "create": false,
-          "edit": false,
-          "delete": false
-        },
-        "projects": {
-          "view": true,
-          "create": true,
-          "edit": true,
-          "delete": true
-        },
-        "tasks": {
-          "view": true,
-          "create": true,
-          "edit": true,
-          "delete": true
-        },
-        "notifications": {
-          "view": true,
-          "create": true,
-          "edit": true,
           "delete": true
         }
       },
-      "id": "3-C70EpQOC0"
+      "id": "Ma5bnNNr7Lo"
     },
     {
-      "name": "designer",
+      "name": "Developer",
       "permissions": {
         "roles": {
           "view": false,
@@ -106,22 +137,22 @@
           "delete": false
         }
       },
-      "id": "btRw8InSFY8"
+      "id": "CdXWHiqmzQU"
     },
     {
-      "name": "admin",
+      "name": "Project Manager",
       "permissions": {
         "roles": {
-          "view": true,
-          "create": true,
-          "edit": true,
-          "delete": true
+          "view": false,
+          "create": false,
+          "edit": false,
+          "delete": false
         },
         "employees": {
-          "view": true,
-          "create": true,
-          "edit": true,
-          "delete": true
+          "view": false,
+          "create": false,
+          "edit": false,
+          "delete": false
         },
         "projects": {
           "view": true,
@@ -142,125 +173,487 @@
           "delete": true
         }
       },
-      "id": "xmgFEvRvcos"
-    }
-  ],
-  "employees": [
-    {
-      "id": "2",
-      "name": "Hari",
-      "email": "hari@gmail.com",
-      "password": "1234",
-      "roleId": null
+      "id": "stVss4HmQRE"
     },
     {
-      "name": "athira",
-      "email": "athira@gmail.com",
-      "password": "1234",
-      "roleId": null,
-      "id": "8HjopPu6lSw"
+      "name": "Tester",
+      "permissions": {
+        "roles": {
+          "view": false,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "employees": {
+          "view": false,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "projects": {
+          "view": false,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "tasks": {
+          "view": true,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "notifications": {
+          "view": true,
+          "create": false,
+          "edit": false,
+          "delete": false
+        }
+      },
+      "id": "I8E2tiI6tuk"
     },
     {
-      "name": "anu",
-      "email": "anu@gmail.com",
-      "roleId": "3-C70EpQOC0",
-      "id": "F4xN5CHZykE"
+      "name": "IT Support",
+      "permissions": {
+        "roles": {
+          "view": false,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "employees": {
+          "view": false,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "projects": {
+          "view": true,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "tasks": {
+          "view": true,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "notifications": {
+          "view": true,
+          "create": false,
+          "edit": false,
+          "delete": false
+        }
+      },
+      "id": "OUidmsea5I0"
     },
     {
-      "name": "Ram",
-      "email": "ram@gmail.com",
-      "roleId": "AUGBe6dQyaE",
-      "id": "E5Gw8P_9aF8"
+      "name": "Designer",
+      "permissions": {
+        "roles": {
+          "view": false,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "employees": {
+          "view": false,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "projects": {
+          "view": true,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "tasks": {
+          "view": true,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "notifications": {
+          "view": true,
+          "create": false,
+          "edit": false,
+          "delete": false
+        }
+      },
+      "id": "foUQrMnrdWI"
     },
     {
-      "name": "jiya",
-      "email": "jiya@gmail.com",
-      "roleId": "xmgFEvRvcos",
-      "id": "Bnd_dhx5YmA"
+      "name": "Digital Marketing",
+      "permissions": {
+        "roles": {
+          "view": false,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "employees": {
+          "view": false,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "projects": {
+          "view": true,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "tasks": {
+          "view": true,
+          "create": false,
+          "edit": false,
+          "delete": false
+        },
+        "notifications": {
+          "view": true,
+          "create": false,
+          "edit": false,
+          "delete": false
+        }
+      },
+      "id": "KyWxlOK9nPc"
     }
   ],
   "projects": [
     {
-      "name": "coffyshop",
-      "description": "website",
-      "team": [
-        "8HjopPu6lSw",
-        "2"
-      ],
-      "id": "eXZ3tH3JqHw"
-    },
-    {
-      "name": "school",
+      "name": "School Management",
       "description": "managment",
       "team": [
-        "2",
-        "8HjopPu6lSw"
+        "c1UrzWR0jfQ",
+        "jqgz47PkXBI",
+        "FpdIjaJg4BA",
+        "AqXyh-DbtlI",
+        "YUu2tH0eAa8",
+        "mQF21QH8wus"
       ],
-      "id": "hQ45V_X9nZk"
+      "id": "m8WjEQ7zB3A"
+    },
+    {
+      "name": "",
+      "description": "",
+      "team": [
+        "LHRDGxVxDLA"
+      ],
+      "id": "Bq44a7c2vgI"
+    },
+    {
+      "name": "a",
+      "description": "fr",
+      "team": [
+        "FpdIjaJg4BA",
+        "LHRDGxVxDLA"
+      ],
+      "id": "vAn9TDtrMrA"
+    },
+    {
+      "name": "bh",
+      "description": "uj",
+      "team": [
+        "jqgz47PkXBI",
+        "FpdIjaJg4BA"
+      ],
+      "id": "FWEiX0b6ZWA"
+    },
+    {
+      "name": "sc",
+      "description": "vbh",
+      "team": [
+        "jqgz47PkXBI",
+        "c1UrzWR0jfQ",
+        "FpdIjaJg4BA"
+      ],
+      "id": "lYVzBbsAppg"
+    },
+    {
+      "name": "qqq",
+      "description": "dfg",
+      "team": [
+        "LHRDGxVxDLA",
+        "jqgz47PkXBI",
+        "FpdIjaJg4BA"
+      ],
+      "id": "n4xH1SifT4I"
+    },
+    {
+      "name": "bcd",
+      "description": "BCD",
+      "team": [
+        "FpdIjaJg4BA",
+        "kah2MOSzDwQ",
+        "AqXyh-DbtlI"
+      ],
+      "id": "abyvIu_mbOY"
     }
   ],
   "tasks": [
     {
-      "title": "proj",
-      "projectId": "eXZ3tH3JqHw",
-      "assignedTo": "2",
-      "status": "In Progress",
-      "id": "iuQNI5q2JKU",
-      "dueDate": "2026-03-31"
-    },
-    {
-      "title": "abc",
-      "projectId": "hQ45V_X9nZk",
-      "assignedTo": "8HjopPu6lSw",
-      "status": "Done",
-      "id": "XxRh3u8lx5Q",
-      "dueDate": "2026-03-01"
-    },
-    {
-      "title": "abcd",
-      "projectId": "eXZ3tH3JqHw",
-      "assignedTo": "8HjopPu6lSw",
+      "title": "Developt codee",
+      "projectId": "m8WjEQ7zB3A",
+      "assignedTo": "c1UrzWR0jfQ",
       "status": "To Do",
-      "dueDate": "0123-03-12",
-      "id": "li5AqG8mi9k"
+      "dueDate": "2026-03-12",
+      "id": "LbD6QzQI8rc"
+    },
+    {
+      "title": "manage that projectt",
+      "projectId": "m8WjEQ7zB3A",
+      "assignedTo": "jqgz47PkXBI",
+      "status": "To Do",
+      "dueDate": "2026-02-23",
+      "id": "7_BpNbqkKdI"
+    },
+    {
+      "title": "Test the projectt",
+      "projectId": "m8WjEQ7zB3A",
+      "assignedTo": "FpdIjaJg4BA",
+      "status": "To Do",
+      "dueDate": "2026-03-13",
+      "id": "6j5FQgcmheI"
+    },
+    {
+      "title": "Designe uiux",
+      "projectId": "m8WjEQ7zB3A",
+      "assignedTo": "AqXyh-DbtlI",
+      "status": "To Do",
+      "dueDate": "2026-03-01",
+      "id": "SKvQ1hSSBys"
+    },
+    {
+      "title": "Developer",
+      "projectId": "m8WjEQ7zB3A",
+      "assignedTo": "YUu2tH0eAa8",
+      "status": "To Do",
+      "dueDate": "2026-03-12",
+      "id": "wjo2gep4hgM"
+    },
+    {
+      "title": "wwwww",
+      "projectId": "n4xH1SifT4I",
+      "assignedTo": "jqgz47PkXBI",
+      "status": "To Do",
+      "dueDate": "2026-03-20",
+      "id": "l3zDgwJYja8"
+    },
+    {
+      "title": "qqa",
+      "projectId": "vAn9TDtrMrA",
+      "assignedTo": "FpdIjaJg4BA",
+      "status": "To Do",
+      "dueDate": "2026-12-11",
+      "id": "G5KjHkj8ouk"
+    },
+    {
+      "title": "tt",
+      "projectId": "FWEiX0b6ZWA",
+      "assignedTo": "FpdIjaJg4BA",
+      "status": "To Do",
+      "dueDate": "2026-11-11",
+      "id": "OMAypFf6LXM"
+    },
+    {
+      "title": "hh",
+      "projectId": "vAn9TDtrMrA",
+      "assignedTo": "FpdIjaJg4BA",
+      "status": "To Do",
+      "dueDate": "0349-03-12",
+      "id": "Sbd_4s3Ab1Y"
+    },
+    {
+      "title": "ij",
+      "projectId": "FWEiX0b6ZWA",
+      "assignedTo": "FpdIjaJg4BA",
+      "status": "To Do",
+      "dueDate": "2025-02-12",
+      "id": "nkjwZBpd9Ns"
+    },
+    {
+      "title": "ygv",
+      "projectId": "n4xH1SifT4I",
+      "assignedTo": "FpdIjaJg4BA",
+      "status": "To Do",
+      "dueDate": "2026-05-01",
+      "id": "vlSJiSZO01g"
+    },
+    {
+      "title": "rr",
+      "projectId": "abyvIu_mbOY",
+      "assignedTo": "FpdIjaJg4BA",
+      "status": "To Do",
+      "dueDate": "2026-04-12",
+      "id": "vWlWqSLrnLI"
     }
   ],
   "notifications": [
     {
       "message": "You are assigned to a project",
-      "userId": "8HjopPu6lSw",
-      "id": "9S3v3LXR6WI"
+      "userId": "LQJoPELc5m8",
+      "id": "Mjb3KfekA8U"
     },
     {
       "message": "New Task Assigned",
-      "userId": "2",
-      "id": "CS-cB0oRhlc",
-      "read": true
+      "userId": "LQJoPELc5m8",
+      "id": "DDnNx3dqnWc"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "LX6pNW6aEOw",
+      "id": "TYPWkaPHTzI"
     },
     {
       "message": "New Task Assigned",
-      "userId": "",
-      "id": "2KRM9-5lUKE"
+      "userId": "LX6pNW6aEOw",
+      "id": "WAVsUZfeBDA"
     },
     {
       "message": "You are assigned to a project",
-      "userId": "F4xN5CHZykE",
-      "id": "EmprDBhCPWk"
+      "userId": "c1UrzWR0jfQ",
+      "id": "jSPDAB-Q9YE"
     },
     {
       "message": "You are assigned to a project",
-      "userId": "2",
-      "id": "zQmIKERc6WA"
+      "userId": "jqgz47PkXBI",
+      "id": "MjmHf1X7_Ok"
     },
     {
       "message": "You are assigned to a project",
-      "userId": "8HjopPu6lSw",
-      "id": "qDLJm3-ksgc"
+      "userId": "FpdIjaJg4BA",
+      "id": "ffQSuErSy5k"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "YUu2tH0eAa8",
+      "id": "-agz22y7iX0"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "mQF21QH8wus",
+      "id": "7-6w3DLhkvo"
     },
     {
       "message": "New Task Assigned",
-      "userId": "8HjopPu6lSw",
-      "id": "ohimD00x1Zg"
+      "userId": "c1UrzWR0jfQ",
+      "id": "5YWNuqoJNNE"
+    },
+    {
+      "message": "New Task Assigned",
+      "userId": "jqgz47PkXBI",
+      "id": "pVJiTNZz0uM"
+    },
+    {
+      "message": "New Task Assigned",
+      "userId": "FpdIjaJg4BA",
+      "id": "G4RG2cF1cmE"
+    },
+    {
+      "message": "New Task Assigned",
+      "userId": "AqXyh-DbtlI",
+      "id": "hxReNgzb-ao"
+    },
+    {
+      "message": "New Task Assigned",
+      "userId": "YUu2tH0eAa8",
+      "id": "oO9uqgkBiG4"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "LHRDGxVxDLA",
+      "id": "sUuFBK2UKoQ"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "FpdIjaJg4BA",
+      "id": "DnSS7F7dVJ4"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "LHRDGxVxDLA",
+      "id": "615oOU7h3hI"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "jqgz47PkXBI",
+      "id": "Kz131pfFTSc"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "FpdIjaJg4BA",
+      "id": "ppzsRsjhONE"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "jqgz47PkXBI",
+      "id": "UC16JQi-_c8"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "c1UrzWR0jfQ",
+      "id": "uhsknBHa2gs"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "LHRDGxVxDLA",
+      "id": "UxjG4HhQnUs"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "jqgz47PkXBI",
+      "id": "nHLC2T40rDs"
+    },
+    {
+      "message": "New Task Assigned",
+      "userId": "jqgz47PkXBI",
+      "id": "mMCMW1WQUUs"
+    },
+    {
+      "message": "New Task Assigned",
+      "userId": "FpdIjaJg4BA",
+      "id": "Vy3WmGEUtAM"
+    },
+    {
+      "message": "New Task Assigned",
+      "userId": "FpdIjaJg4BA",
+      "id": "nCIIGiRB0pc"
+    },
+    {
+      "message": "New Task Assigned",
+      "userId": "FpdIjaJg4BA",
+      "id": "BUkvIxJ5HbQ"
+    },
+    {
+      "message": "New Task Assigned",
+      "userId": "FpdIjaJg4BA",
+      "id": "uiRE-m0EsGg"
+    },
+    {
+      "message": "New Task Assigned",
+      "userId": "FpdIjaJg4BA",
+      "id": "k2pOdlhre7E"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "FpdIjaJg4BA",
+      "id": "YVasOK6hBzM"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "kah2MOSzDwQ",
+      "id": "X6f6J9Jr-CA"
+    },
+    {
+      "message": "You are assigned to a project",
+      "userId": "AqXyh-DbtlI",
+      "id": "W_v8izqZpgQ"
+    },
+    {
+      "message": "New Task Assigned",
+      "userId": "FpdIjaJg4BA",
+      "id": "4lQJgpYXCf8"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
