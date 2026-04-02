@@ -64,6 +64,13 @@
       "password": "12345",
       "roleId": "CdXWHiqmzQU",
       "id": "YUu2tH0eAa8"
+    },
+    {
+      "name": "athira",
+      "email": "athira@gmail.com",
+      "password": "1234",
+      "roleId": "Ma5bnNNr7Lo",
+      "id": "xG-X91y5mw4"
     }
   ],
   "roles": [

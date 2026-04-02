@@ -35,6 +35,9 @@ const App = () => {
       {/* User Dashboard */}
       <Route path="/user" element={<UserLayout />}>
       <Route path="projects" element={<UserProjects />} />
+      <Route path="roles"element={<Roles/>}/>
+            <Route path="employees"element={<Employees/>}/>
+
   <Route path="tasks" element={<UserPage />} />
   <Route path="notifications" element={<Notifications />} />
 </Route>
